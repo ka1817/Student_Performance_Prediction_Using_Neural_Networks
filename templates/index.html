@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎓 Student Performance Predictor</h1>
+        <p>Enter the student's details below to predict their performance index.</p>
+
+        <form action="/predict" method="POST">
+            
+            <div class="form-group">
+                <label for="hours_studied">Hours Studied:</label>
+                <input type="number" id="hours_studied" name="hours_studied" step="0.1" required placeholder="e.g., 5.5">
+            </div>
+
+            <div class="form-group">
+                <label for="previous_scores">Previous Scores (0-100):</label>
+                <input type="number" id="previous_scores" name="previous_scores" step="0.1" required placeholder="e.g., 85">
+            </div>
+
+            <div class="form-group">
+                <label for="extracurriculars">Extracurricular Activities:</label>
+                <select id="extracurriculars" name="extracurriculars" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="sleep_hours">Sleep Hours:</label>
+                <input type="number" id="sleep_hours" name="sleep_hours" step="0.1" required placeholder="e.g., 7">
+            </div>
+
+            <div class="form-group">
+                <label for="sample_papers">Sample Question Papers Practiced:</label>
+                <input type="number" id="sample_papers" name="sample_papers" required placeholder="e.g., 3">
+            </div>
+
+            <button type="submit">Predict Performance</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result-box">
+                <h2>{{ prediction }}</h2>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

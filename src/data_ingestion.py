@@ -21,4 +21,5 @@ if __name__ == "__main__":
     df = data_loader.ingestion()
     
     # Verify it worked
+    print(df.columns)
     print(df.head())
